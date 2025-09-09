@@ -1,0 +1,91 @@
+<h2>User Details</h2>
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>טבלה עם מונה</title>
+  <style>
+    .styled-table {
+      width: 80%;
+      border-collapse: collapse;
+      margin: 20px auto;
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .styled-table th, 
+    .styled-table td {
+      border: 1px solid #ddd;
+      padding: 12px 15px;
+      text-align: center;
+    }
+
+    .styled-table th {
+      background-color: #93c5e7;
+      color: #f9f9f9;
+      font-weight: bold;
+    }
+
+    .styled-table tr:nth-child(even) {
+      background-color: #fafafa;
+    }
+
+    .counter-row {
+      background-color: #93c5e7;
+      color: #000;
+    }
+
+    .positive {
+      color: #108214;
+    }
+
+    .negative {
+      color: #ed0000;
+    }
+
+    .zero {
+      color: rgb(255, 253, 253);
+    }
+
+
+    .button-container {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+
+
+<table class="styled-table">
+  <tr><td>Value</td><td>Property</td></tr>
+  <tr><th>{{omergal.firstname}}</th><th>firstname</th></tr>
+  <tr><th>{{omergal.last}}</th><th>last</th></tr>
+  <tr><th>{{omergal.email}}</th><th>email</th></tr>
+  <tr><th>{{omergal.password}}</th><th>password</th></tr>
+  <tr><th>{{omergal.age}}</th><th>age</th></tr>
+
+ <tr> <th>Counter</th> <th ><label [class.zero]="counter == 0" [class.positive]="counter > 0" [class.negative]="counter < 0">{{ counter }}</label> </th> </tr>
+
+  <tr class>
+    <th colspan="2">
+      <div class="button-container">
+        <button (click)="inc();">Increment</button>
+        <button (click)="dec();">decrement</button>
+        <button (click)="reset();">reset</button>
+      </div>
+    </th>
+  </tr>
+</table>
+
+<h2>
+  {{omergal.toString()}}
+</h2>
+
+<h2><img src="img1.jpg" alt="my picture" width="200"></h2>
+</body>
+</html>
